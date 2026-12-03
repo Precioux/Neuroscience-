@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bio482"
+version = "0.1.0"
+description = "Python translation of the BIO482 MiniProject MATLAB analysis pipeline"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "h5py",
+    "pyarrow",
+    "scikit-posthocs",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
