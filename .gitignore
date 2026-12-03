@@ -1,0 +1,23 @@
+# python / jupyter
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+
+# heavy data (regenerate: python -m bio482.convert_data, then the Part 1-3 notebooks)
+# converted_data/ is ~1.4 GB; Results/Result_*.pkl are ~140 MB (largest 68 MB)
+converted_data/
+Results/Result_*.pkl
+*.h5
+*.parquet
+*.mat
+
+# regenerable Part 1-3 outputs (Part 4 figures in SavedFigures/part4/ ARE tracked)
+SavedFigures/*
+!SavedFigures/part4/
+Tables/
+
+# the old nested repo (stub + stale copy of whisker_kinematics.py); the real copy is src/bio482/part4/
+code /

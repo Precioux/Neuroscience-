@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+matplotlib
+h5py
+pyarrow
+openpyxl
+scikit-posthocs
+jupyterlab
+ipykernel
+ipywidgets

@@ -1,0 +1,18 @@
+name: bio482
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - h5py
+  - pyarrow          # fast parquet I/O for the metadata table
+  - openpyxl         # required by pandas .to_excel() for the Mean_Table_PartN.xlsx summaries
+  - jupyterlab       # to open/run the notebooks/ pipeline
+  - ipykernel
+  - ipywidgets       # interactive controls for notebooks/DataViewer.ipynb
+  - pip
+  - pip:
+      - scikit-posthocs   # Dunn's post-hoc test (Python analogue of MATLAB's multcompare)
