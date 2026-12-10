@@ -231,7 +231,7 @@ def exc_anatomy(cells):
 
 # ----------------------------------------------------------------------------- figures
 def fig_grand_average(cells, name="fig_P4_1_grand_average"):
-    fig, ax = plt.subplots(2, 4, figsize=(12, 5.6), sharex=True)
+    fig, ax = plt.subplots(2, 4, figsize=(7.0, 4.0), sharex=True)
     xr = (-0.1, 0.2)
     for j, c in enumerate(CLASSES):
         s = cells[cells.cell_type == c].copy()
@@ -256,12 +256,12 @@ def fig_grand_average(cells, name="fig_P4_1_grand_average"):
     ax[0, 0].set_ylabel(r"$\Delta$Vm (mV)"); ax[1, 0].set_ylabel(r"$\Delta$FR (Hz)")
     ax[0, 0].legend(frameon=False, fontsize=7, loc="upper left")
     for k, a in enumerate(ax[:, 0]):
-        a.text(-0.32, 1.02, "AB"[k], transform=a.transAxes, fontweight="bold", fontsize=11)
+        a.text(-0.32, 1.02, "AB"[k], transform=a.transAxes, fontweight="bold", fontsize=7.5)
     fig.tight_layout(); save(fig, name)
 
 
 def fig_scatter(cells, name="fig_P4_2_real_vs_pseudo"):
-    fig, ax = plt.subplots(1, 2, figsize=(8.5, 4))
+    fig, ax = plt.subplots(1, 2, figsize=(6.0, 2.9))
     for a, m, lim in ((ax[0], "dvm", (-4, 12)), (ax[1], "dfr", (-30, 160))):
         a.plot(lim, lim, color=".6", lw=.7, ls="--"); a.axhline(0, color=".85", lw=.5); a.axvline(0, color=".85", lw=.5)
         for c in CLASSES:
@@ -270,38 +270,38 @@ def fig_scatter(cells, name="fig_P4_2_real_vs_pseudo"):
                    mec=CELL_TYPE_COLORS[c], alpha=.8, label=c)
         a.set_xlim(*lim); a.set_ylim(*lim)
         a.set_xlabel(f"pseudo-touch {MEASURES[m][1]}"); a.set_ylabel(f"real touch {MEASURES[m][1]}")
-    ax[0].legend(frameon=False, fontsize=8)
+    ax[0].legend(frameon=False, fontsize=6.5)
     for k, a in enumerate(ax):
-        a.text(-0.2, 1.02, "AB"[k], transform=a.transAxes, fontweight="bold", fontsize=11)
+        a.text(-0.2, 1.02, "AB"[k], transform=a.transAxes, fontweight="bold", fontsize=7.5)
     fig.tight_layout(); save(fig, name)
 
 
 def fig_touch_by_class(cells, stats, name="fig_P4_3_touch_specific"):
     rng = np.random.default_rng(SEED)
-    fig, ax = plt.subplots(1, 2, figsize=(8.5, 4))
+    fig, ax = plt.subplots(1, 2, figsize=(6.0, 2.9))
     for a, m in zip(ax, MEASURES):
         a.axhline(0, color=".6", ls="--", lw=.7)
         for i, c in enumerate(CLASSES):
             v = cells.loc[cells.cell_type == c, col(m, "touch")].values
-            a.plot(jittered_x(v.size, i + 1.15, 0.3, rng), v, "o", ms=3.5,
+            a.plot(jittered_x(v.size, i + 1.15, 0.3, rng), v, "o", ms=2.5,
                    mfc="none" if c == "VIP" else CELL_TYPE_COLORS[c], mec=CELL_TYPE_COLORS[c], alpha=.7)
-            a.errorbar([i + 1.3], [v.mean()], yerr=[v.std(ddof=1) / np.sqrt(v.size)], fmt="s", ms=6,
+            a.errorbar([i + 1.3], [v.mean()], yerr=[v.std(ddof=1) / np.sqrt(v.size)], fmt="s", ms=4,
                        color=CELL_TYPE_COLORS[c], capsize=3)
             st = stats[(stats["class"] == c) & (stats.measure == m)].iloc[0]
             ptxt = "n.t." if c == "VIP" else (f"p={st.p_real_vs_pseudo:.1g}")
             ftxt = f"{100 * st.touch_fraction:.0f}%" if (c != "VIP" and st.p_real_vs0 < 0.05) else "–"
             a.annotate(f"n={len(v)}\n{ptxt}\n{ftxt}", (i + 1, 1.0), xycoords=("data", "axes fraction"),
-                       ha="center", va="top", fontsize=7)
+                       ha="center", va="top", fontsize=6)
         a.set_xticks(range(1, 5)); a.set_xticklabels(CLASSES); a.set_xlim(.5, 4.5)
         a.set_ylabel(f"touch-specific {MEASURES[m][1]}\n(real − pseudo)")
     ax[0].set_ylim(-4, 12); ax[1].set_ylim(-40, 170)
     for k, a in enumerate(ax):
-        a.text(-0.2, 1.02, "AB"[k], transform=a.transAxes, fontweight="bold", fontsize=11)
+        a.text(-0.2, 1.02, "AB"[k], transform=a.transAxes, fontweight="bold", fontsize=7.5)
     fig.tight_layout(); save(fig, name)
 
 
 def fig_checks(pairs, stats_a, stats_b, lat, name="fig_P4_4_checks"):
-    fig, ax = plt.subplots(1, 3, figsize=(12.5, 3.8))
+    fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.6))
     # A: touch-specific dVm vs kinematic residual (pairs, binned)
     a = ax[0]
     for c in TESTED:
@@ -309,10 +309,10 @@ def fig_checks(pairs, stats_a, stats_b, lat, name="fig_P4_4_checks"):
         q = pd.qcut(s.post_angle_diff_deg, 5)
         g = s.groupby(q, observed=True)
         a.errorbar(g.post_angle_diff_deg.median(), g.dvm_touch_mV.mean(), yerr=g.dvm_touch_mV.sem(), fmt="o-",
-                   color=CELL_TYPE_COLORS[c], ms=4, capsize=2, label=c)
+                   color=CELL_TYPE_COLORS[c], ms=3, capsize=1.5, label=c)
     a.axhline(0, color=".6", ls="--", lw=.7)
     a.set_xlabel("real − pseudo whisker angle, 0–100 ms (deg)\n(quintiles of pairs)")
-    a.set_ylabel(r"touch-specific $\Delta$Vm (mV)"); a.legend(frameon=False, fontsize=7)
+    a.set_ylabel(r"touch-specific $\Delta$Vm (mV)"); a.legend(frameon=False, fontsize=6)
     # B: version A vs version B
     a = ax[1]
     for i, c in enumerate(CLASSES):
@@ -322,31 +322,31 @@ def fig_checks(pairs, stats_a, stats_b, lat, name="fig_P4_4_checks"):
                        mfc=CELL_TYPE_COLORS[c] if k == 0 else "white", capsize=3)
     a.plot([], [], "ks", label="version A"); a.plot([], [], "kD", mfc="white", label="version B (stricter)")
     a.axhline(0, color=".6", ls="--", lw=.7); a.set_xticks(range(1, 5)); a.set_xticklabels(CLASSES)
-    a.set_ylabel(r"touch-specific $\Delta$Vm (mV)"); a.legend(frameon=False, fontsize=7)
+    a.set_ylabel(r"touch-specific $\Delta$Vm (mV)"); a.legend(frameon=False, fontsize=6)
     # C: latency
     a = ax[2]
     rng = np.random.default_rng(SEED)
     for i, c in enumerate(TESTED):
         v = lat.loc[lat.cell_type == c, "lat_touch_ms"].dropna().values
-        a.plot(jittered_x(v.size, i + 1.15, .3, rng), v, "o", ms=3.5, color=CELL_TYPE_COLORS[c], alpha=.7)
+        a.plot(jittered_x(v.size, i + 1.15, .3, rng), v, "o", ms=2.5, color=CELL_TYPE_COLORS[c], alpha=.7)
         a.plot([i + .8, i + 1.2], [np.median(v)] * 2, color=CELL_TYPE_COLORS[c], lw=2)
         n = (lat.cell_type == c).sum()
-        a.annotate(f"{v.size}/{n}", (i + 1, 1.0), xycoords=("data", "axes fraction"), ha="center", va="top", fontsize=7)
+        a.annotate(f"{v.size}/{n}", (i + 1, 1.0), xycoords=("data", "axes fraction"), ha="center", va="top", fontsize=6)
     a.set_xticks(range(1, 4)); a.set_xticklabels(TESTED); a.set_xlim(.5, 3.5)
     a.set_ylabel("onset latency of touch-specific Vm (ms)")
     for k, a in enumerate(ax):
-        a.text(-0.18, 1.03, "ABC"[k], transform=a.transAxes, fontweight="bold", fontsize=11)
+        a.text(-0.26, 1.03, "ABC"[k], transform=a.transAxes, fontweight="bold", fontsize=7.5)
     fig.tight_layout(); save(fig, name)
 
 
 def fig_exc_anatomy(e, name="fig_P4_5_exc_anatomy"):
-    fig, ax = plt.subplots(1, 2, figsize=(8, 3.6))
+    fig, ax = plt.subplots(1, 2, figsize=(6.0, 2.6))
     a = ax[0]
     for L, mk in (("L2/3", "o"), ("L4", "^"), ("L5", "s")):
         s = e[e.Cell_Layer == L]
         a.plot(s.Cell_Depth, s.dvm_touch_mV, mk, mfc="none", mec="k", ms=5, label=L)
     a.axhline(0, color=".6", ls="--", lw=.7); a.set_xlabel("depth (µm)"); a.set_ylabel(r"touch-specific $\Delta$Vm (mV)")
-    a.legend(frameon=False, fontsize=7)
+    a.legend(frameon=False, fontsize=6)
     a = ax[1]
     rng = np.random.default_rng(SEED)
     for i, k in enumerate(("C2", "other column", "septum", "unknown")):
@@ -358,7 +358,7 @@ def fig_exc_anatomy(e, name="fig_P4_5_exc_anatomy"):
     a.set_xticks(range(1, 5)); a.set_xticklabels(["C2", "other\ncolumn", "septum", "unknown"])
     a.set_ylabel(r"touch-specific $\Delta$Vm (mV)")
     for k, a in enumerate(ax):
-        a.text(-0.2, 1.02, "AB"[k], transform=a.transAxes, fontweight="bold", fontsize=11)
+        a.text(-0.2, 1.02, "AB"[k], transform=a.transAxes, fontweight="bold", fontsize=7.5)
     fig.tight_layout(); save(fig, name)
 
 
@@ -398,7 +398,7 @@ def fig_method(pairs_events_cell="SC925_1", name="fig_P4_0_method"):
     pse = e[(e.event_type == "pseudo") & (e.pair_id == real.pair_id)].iloc[0]
     ds = Bio482Dataset(ROOT / "converted_data")
     thr = ds.metadata.loc[ds.metadata.Cell_ID == pairs_events_cell, "Cell_APThreshold_Slope"].iloc[0]
-    fig = plt.figure(figsize=(12, 5.2))
+    fig = plt.figure(figsize=(7.0, 3.4))
     gs = fig.add_gridspec(2, 6, width_ratios=[1, 1, .25, 1, 1, 1])
     for j, (row, colr, lab) in enumerate(((real, REAL_C, "real touch"), (pse, PSEUDO_C, "pseudo-touch"))):
         vm_sub, _, sr, sw = prepare_sweep(ds, row.sweep_id, thr)
@@ -415,11 +415,11 @@ def fig_method(pairs_events_cell="SC925_1", name="fig_P4_0_method"):
         for a in (a0, a1):
             a.axvline(0, color=colr, lw=1.2); a.set_xlim(-200, 200)
         a0.set_title(f"{lab}\nphase {row.phase_rad:+.2f} rad\namp. {row.amplitude_deg:.0f}°, "
-                     f"vel. {row.velocity_deg_s:.0f}°/s", fontsize=8, color=colr)
+                     f"vel. {row.velocity_deg_s:.0f}°/s", fontsize=6, color=colr)
         a0.set_ylim(-35, 35); a1.set_ylim(-68, -46); a1.set_xlabel("time (ms)")
         if j == 0:
             a0.set_ylabel("whisker angle (deg)"); a1.set_ylabel("Vm (mV)")
-            a0.text(-0.45, 1.12, "A", transform=a0.transAxes, fontweight="bold", fontsize=11)
+            a0.text(-0.6, 1.35, "A", transform=a0.transAxes, fontweight="bold", fontsize=7.5)
         else:
             a0.set_yticklabels([]); a1.set_yticklabels([])
     ds.close()
@@ -433,16 +433,19 @@ def fig_method(pairs_events_cell="SC925_1", name="fig_P4_0_method"):
             a.fill_between(t, mu - se, mu + se, color=colr, alpha=.25, lw=0)
             a.plot(t, mu, color=colr, ls=ls, lw=1.2, label=et)
         a.axvline(0, color=".5", lw=.6); a.axvspan(0, 100, color=".93", zorder=0)
-        a.set_title(f"{c} ({m.shape[0]} pairs)", color=CELL_TYPE_COLORS[c], fontsize=9)
+        a.set_title(f"{c} ({m.shape[0]} pairs)", color=CELL_TYPE_COLORS[c], fontsize=7.5)
         a.set_xlabel("time from event (ms)"); a.set_ylim(-5, 16)
         if k == 0:
-            a.set_ylabel("whisker angle − baseline (deg)"); a.legend(frameon=False, fontsize=7)
-            a.text(-0.35, 1.04, "B", transform=a.transAxes, fontweight="bold", fontsize=11)
+            a.set_ylabel("whisker angle − baseline (deg)"); a.legend(frameon=False, fontsize=6)
+            a.text(-0.45, 1.06, "B", transform=a.transAxes, fontweight="bold", fontsize=7.5)
     fig.tight_layout(); save(fig, name)
 
 
 def main():
     apply_style()
+    plt.rcParams.update({"font.size": 7, "axes.titlesize": 7.5, "axes.labelsize": 7, "xtick.labelsize": 6.5,
+                         "ytick.labelsize": 6.5, "legend.fontsize": 6, "lines.markersize": 3, "axes.linewidth": 0.6,
+                         "xtick.major.width": 0.6, "ytick.major.width": 0.6, "lines.linewidth": 1.0})
     TABLES.mkdir(exist_ok=True)
     rng = np.random.default_rng(SEED)
     pairs_a, cells_a = load("A")
