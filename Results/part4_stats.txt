@@ -14,6 +14,12 @@ class measure  N_cells  N_pairs  real_mean  real_sem  pseudo_mean  pseudo_sem  t
 Kruskal-Wallis touch-specific dvm across ['EXC', 'PV', 'SST']: p = 0.00141; Dunn-Holm: EXC-PV p=0.103, EXC-SST p=0.0152, PV-SST p=0.00201
 Kruskal-Wallis touch-specific dfr across ['EXC', 'PV', 'SST']: p = 2.01e-08; Dunn-Holm: EXC-PV p=2.72e-08, EXC-SST p=0.00341, PV-SST p=0.00341
 
+=== Normality of per-cell responses (Shapiro-Wilk p) ===
+EXC (n=53): dvm_real_mV p=0.11, dvm_touch_mV p=0.058, dfr_real_Hz p=2e-10, dfr_touch_Hz p=9.5e-10
+PV (n=14): dvm_real_mV p=0.62, dvm_touch_mV p=0.51, dfr_real_Hz p=0.79, dfr_touch_Hz p=0.72
+SST (n=29): dvm_real_mV p=0.84, dvm_touch_mV p=0.98, dfr_real_Hz p=0.0043, dfr_touch_Hz p=0.34
+VIP (n=7): dvm_real_mV p=0.054, dvm_touch_mV p=0.067, dfr_real_Hz p=0.88, dfr_touch_Hz p=0.64
+
 === Per-cell permutation test (real vs pseudo, 5000 label swaps within pairs) ===
 EXC: 53 cells; touch-specific dVm significant in 32 (29 up, 3 down); dFR significant in 7 (6 up)
 PV: 14 cells; touch-specific dVm significant in 7 (7 up, 0 down); dFR significant in 12 (12 up)

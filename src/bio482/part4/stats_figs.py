@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from scipy.stats import mannwhitneyu, spearmanr  # noqa: E402
+from scipy.stats import mannwhitneyu, shapiro, spearmanr  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT / "src") not in sys.path:
@@ -131,6 +131,15 @@ def main_stats(pairs, cells, rng, label):
         print(f"Kruskal-Wallis touch-specific {m} across {TESTED}: p = {kw_p:.3g}; Dunn-Holm: "
               + ", ".join(f"{a}-{b} p={p:.3g}" for (a, b), p in pw.items()))
     return t
+
+
+def normality(cells):
+    """Shapiro-Wilk test of the per-cell responses (justifies the non-parametric tests)."""
+    print("\n=== Normality of per-cell responses (Shapiro-Wilk p) ===")
+    for c in CLASSES:
+        s = cells[cells.cell_type == c]
+        print(f"{c} (n={len(s)}): " + ", ".join(f"{col(m, k)} p={shapiro(s[col(m, k)]).pvalue:.2g}"
+                                            for m in MEASURES for k in ("real", "touch")))
 
 
 def per_cell_tests(pairs, rng):
@@ -454,6 +463,7 @@ def main():
     with redirect_stdout(buf):
         print("PART 4 STATISTICS (Version A = main result; B and small-residual pairs = sensitivity checks)")
         st_a = main_stats(pairs_a, cells_a, rng, "Version A")
+        normality(cells_a)
         perm = per_cell_tests(pairs_a, rng)
         lat = latencies(cells_a, rng)
         kin = kinematic_checks(pairs_a)
