@@ -115,3 +115,9 @@ Figures from earlier steps: `check1_example_*`, `check2_distributions_*`, `check
 ## 12. Open items
 - Professor's opinion on the +2 deg post-onset angle difference (summary PDF prepared for the 4 December meeting); whether trajectory matching at -20 ms is wanted.
 - Person 2: everything in section 9; then the Part 4 report text (due 18 December): method (sections 5-6), match validation (section 7) with the limitation stated openly, results (section 9).
+
+## 13. Person 2 status (branch `person2-responses`, 10 Dec 2026)
+- `src/bio482/part4/responses.py`: `--validate` (validation 1) and `--pairs` (versions A and B). Output: `Results/responses_A/B.pkl` (`pairs` = one row per pair; `cells` = per-cell means + averaged real/pseudo Vm and spike traces + anatomy), csv copies, `Results/validation1_part3.csv`.
+- **Validation 1 passed**: EXC 66 cells 2.85 mV / 1.98 Hz, PV 21 2.71 / 45.84, SST 37 0.62 / 10.06, VIP 8 1.20 / **13.98** Hz. The VIP value differs from the 13.77 in section 9.2, but each VIP cell is identical to the Part 3 notebook code run on the same data (checked cell by cell), so 13.77 was probably a typo or from another run.
+- Events at exactly t = 0.2 s (allowed by the table) are rejected by the course `event_triggered_signal` (needs pt1 > 0): `cut_at` uses the same indexing and shifts these 4 events by one sample (0.05 ms).
+- `src/bio482/part4/stats_figs.py`: all statistics -> `Results/part4_stats.txt` (+ `Results/Part4_*.csv`), figures `SavedFigures/part4/fig_P4_0..5` (png + pdf). Per-class Wilcoxon, Kruskal-Wallis + Dunn (EXC/PV/SST, VIP descriptive), touch fraction = mean(real - pseudo)/mean(real) with bootstrap CI, per-cell paired permutation test (5000 sign flips), onset latency (baseline + 2 SD, >= 3 ms, 0-50 ms, upward crossing), kinematic-residual correlations, Version B, small-residual half of pairs, EXC by layer/depth/column.
